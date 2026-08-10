@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Muhammad Thoha | Portfolio</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==================== 1. RESET & BASE CONFIG ==================== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #090d16;
+      color: #f1f5f9;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ==================== 2. GLASSMORPHISM NAVBAR ==================== */
+    header {
+      background: rgba(9, 13, 22, 0.75);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      padding: 18px 8%;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 1.2rem;
+      letter-spacing: -0.5px;
+      color: #ffffff;
+    }
+
+    .logo span {
+      color: #38bdf8;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 28px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #94a3b8;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: all 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: #38bdf8;
+    }
+
+    /* ==================== 3. HERO SECTION ==================== */
+    .hero-wrapper {
+      position: relative;
+      min-height: 90vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 8%;
+      background: radial-gradient(circle at 50% 0%, #1e293b 0%, #090d16 80%);
+      overflow: hidden;
+    }
+
+    .glow-blob {
+      position: absolute;
+      width: 450px;
+      height: 450px;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.25;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .glow-1 { background: #0284c7; top: -10%; left: 10%; }
+    .glow-2 { background: #6366f1; bottom: 10%; right: 10%; }
+
+    .hero-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 48px;
+      max-width: 1100px;
+      width: 100%;
+      z-index: 2;
+    }
+
+    .hero-text {
+      flex: 1;
+      max-width: 600px;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      padding: 6px 16px;
+      border-radius: 30px;
+      font-size: 0.82rem;
+      color: #38bdf8;
+      font-weight: 600;
+      margin-bottom: 24px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      background-color: #38bdf8;
+      border-radius: 50%;
+      box-shadow: 0 0 10px #38bdf8;
+    }
+
+    .hero-title {
+      font-size: 3rem;
+      font-weight: 800;
+      letter-spacing: -1.5px;
+      line-height: 1.15;
+      margin-bottom: 16px;
+      color: #ffffff;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .typing-container {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: #94a3b8;
+      margin-bottom: 24px;
+      min-height: 38px;
+    }
+
+    .typing-text::after {
+      content: '|';
+      animation: blink 0.7s infinite;
+      color: #38bdf8;
+    }
+
+    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+    .hero-desc {
+      font-size: 1rem;
+      color: #64748b;
+      margin-bottom: 32px;
+    }
+
+    .cta-group {
+      display: flex;
+      gap: 16px;
+    }
+
+    .btn {
+      padding: 12px 28px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .btn-primary {
+      background: #ffffff;
+      color: #090d16;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(255, 255, 255, 0.15);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.03);
+      color: #f1f5f9;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.08);
+      transform: translateY(-2px);
+    }
+
+    .hero-image {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .profile-card {
+      position: relative;
+      width: 280px;
+      height: 340px;
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 24px;
+      padding: 12px;
+      backdrop-filter: blur(16px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+      transition: transform 0.4s ease, border-color 0.4s ease;
+    }
+
+    .profile-card:hover {
+      transform: translateY(-6px) rotate(1deg);
+      border-color: rgba(56, 189, 248, 0.4);
+    }
+
+    .profile-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 16px;
+      filter: brightness(0.95);
+    }
+
+    /* ==================== 4. GENERAL SECTION ==================== */
+    section { padding: 90px 8%; }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .section-title h2 {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    .section-title p {
+      color: #64748b;
+      font-size: 0.95rem;
+      margin-top: 6px;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==================== 5. BIODATA CARDS ==================== */
+    .biodata-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: rgba(15, 23, 42, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 28px;
+      border-radius: 20px;
+      backdrop-filter: blur(12px);
+      transition: all 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(56, 189, 248, 0.3);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    .card-icon { font-size: 1.8rem; margin-bottom: 14px; }
+
+    .card label {
+      display: block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #64748b;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .card h3 {
+      font-size: 1.1rem;
+      color: #f1f5f9;
+      font-weight: 700;
+    }
+
+    .card p {
+      font-size: 0.9rem;
+      color: #94a3b8;
+    }
+
+    /* ==================== 6. HOBI & MINAT ==================== */
+    .hobbies { background-color: #060911; }
+
+    .hobbies-wrapper {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .hobby-card {
+      background: linear-gradient(145deg, rgba(30, 41, 59, 0.3), rgba(15, 23, 42, 0.3));
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      padding: 32px;
+      border-radius: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hobby-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #38bdf8, transparent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .hobby-card:hover::before { opacity: 1; }
+
+    .hobby-card h3 {
+      font-size: 1.25rem;
+      color: #38bdf8;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hobby-card p {
+      color: #94a3b8;
+      font-size: 0.93rem;
+    }
+
+    /* ==================== 7. CONTACT ME SECTION ==================== */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .contact-card {
+      background: rgba(15, 23, 42, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 28px;
+      border-radius: 20px;
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      backdrop-filter: blur(12px);
+      transition: all 0.3s ease;
+    }
+
+    .contact-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(56, 189, 248, 0.4);
+      background: rgba(30, 41, 59, 0.5);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    .contact-card .icon {
+      font-size: 2rem;
+      margin-bottom: 12px;
+    }
+
+    .contact-card label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #64748b;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .contact-card h3 {
+      font-size: 1rem;
+      color: #f1f5f9;
+      font-weight: 700;
+      word-break: break-word;
+    }
+
+    .contact-card .action-text {
+      font-size: 0.82rem;
+      color: #38bdf8;
+      margin-top: 12px;
+      font-weight: 600;
+    }
+
+    /* ==================== 8. FOOTER ==================== */
+    footer {
+      background-color: #04060c;
+      padding: 50px 8% 30px 8%;
+      text-align: center;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    footer p { color: #64748b; font-size: 0.9rem; }
+
+    .copyright {
+      margin-top: 20px;
+      font-size: 0.8rem;
+      color: #334155;
+    }
+
+    @media (max-width: 868px) {
+      .hero-container { flex-direction: column-reverse; text-align: center; }
+      .hero-text { max-width: 100%; }
+      .cta-group { justify-content: center; }
+      .hero-title { font-size: 2.3rem; }
+      .typing-container { font-size: 1.1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav>
+      <div class="logo">Thoha<span>.dev</span></div>
+      <ul class="nav-links">
+        <li><a href="#beranda">Beranda</a></li>
+        <li><a href="#tentang">Tentang</a></li>
+        <li><a href="#hobi">Hobi</a></li>
+        <li><a href="#kontak">Kontak</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section id="beranda" class="hero-wrapper">
+    <div class="glow-blob glow-1"></div>
+    <div class="glow-blob glow-2"></div>
+
+    <div class="hero-container">
+      <div class="hero-text">
+        <div class="status-badge">
+          <span class="status-dot"></span> Pelajar MAN Barito Utara
+        </div>
+        
+        <h1 class="hero-title">
+          Halo, Saya <span class="gradient-text">Muhammad Thoha</span>
+        </h1>
+
+        <div class="typing-container">
+          <span class="typing-text"></span>
+        </div>
+
+        <p class="hero-desc">
+          Siswa kelas 12 yang memiliki ketertarikan tinggi di dunia pemrograman, eksplorasi teknologi, dan penikmat musik.
+        </p>
+
+        <div class="cta-group">
+          <a href="#kontak" class="btn btn-primary">Hubungi Saya</a>
+          <a href="#hobi" class="btn btn-secondary">Lihat Hobi</a>
+        </div>
+      </div>
+
+      <div class="hero-image">
+        <div class="profile-card">
+          <img src="https://lh3.googleusercontent.com/d/17uigTL4LlKGNiXaOmtlz1onZzcSS656A" alt="Foto Profil Muhammad Thoha">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tentang" class="reveal">
+    <div class="section-title">
+      <h2>Informasi Pribadi</h2>
+      <p>Sekilas latar belakang diri saya</p>
+    </div>
+
+    <div class="biodata-grid">
+      <div class="card">
+        <div class="card-icon">📍</div>
+        <label>Tempat Lahir</label>
+        <h3>Barabai</h3>
+        <p>Kalimantan Selatan</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">🎂</div>
+        <label>Tanggal Lahir</label>
+        <h3>17 Juli 2009</h3>
+        <p>17 Tahun</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">🎓</div>
+        <label>Pendidikan</label>
+        <h3>MAN Barito Utara</h3>
+        <p>Kelas 12 (Kelas 3 MA)</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">🚀</div>
+        <label>Fokus Utama</label>
+        <h3>Programming</h3>
+        <p>Pengembangan Web & Logika</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="hobi" class="hobbies reveal">
+    <div class="section-title">
+      <h2>Hobi & Antusiasme</h2>
+      <p>Aktivitas yang biasa saya lakukan di waktu luang</p>
+    </div>
+
+    <div class="hobbies-wrapper">
+      <div class="hobby-card">
+        <h3>💻 Coding & Development</h3>
+        <p>Suka mengeksplorasi logika pemrograman, menyusun baris kode, dan membangun proyek antarmuka web interaktif dari nol.</p>
+      </div>
+
+      <div class="hobby-card">
+        <h3>🎧 Mendengarkan Musik</h3>
+        <p>Musik adalah teman terbaik saat melakukan *coding session* maupun saat bersantai untuk menjaga fokus dan produktivitas.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="kontak" class="reveal">
+    <div class="section-title">
+      <h2>Contact Me</h2>
+      <p>Klik salah satu platform di bawah untuk terhubung langsung dengan saya</p>
+    </div>
+
+    <div class="contact-grid">
+      <a href="https://wa.me/6282149570324" target="_blank" class="contact-card">
+        <div class="icon">💬</div>
+        <label>WhatsApp</label>
+        <h3>082149570324</h3>
+        <span class="action-text">Kirim Pesan WA &rarr;</span>
+      </a>
+
+      <a href="mailto:Thoviola1@gmail.com" class="contact-card">
+        <div class="icon">✉️</div>
+        <label>Email</label>
+        <h3>Thoviola1@gmail.com</h3>
+        <span class="action-text">Kirim Email &rarr;</span>
+      </a>
+
+      <a href="https://www.instagram.com/toh_moon?igsh=MWpkbzgwbGJxcHp1" target="_blank" class="contact-card">
+        <div class="icon">📸</div>
+        <label>Instagram</label>
+        <h3>@toh_moon</h3>
+        <span class="action-text">Buka Profil &rarr;</span>
+      </a>
+
+      <a href="https://www.tiktok.com/@tyn_331?_r=1&_t=ZS-98lIKqEPVjQ" target="_blank" class="contact-card">
+        <div class="icon">🎵</div>
+        <label>TikTok</label>
+        <h3>@tyn_331</h3>
+        <span class="action-text">Buka Profil &rarr;</span>
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <p>Didesain secara elegan oleh <strong>Muhammad Thoha</strong></p>
+    <div class="copyright">
+      © 2026 Muhammad Thoha. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    // 1. TYPING EFFECT
+    const words = ["Pelajar & Tech Enthusiast", "Suka Ngoding & Web Dev", "Music Listener"];
+    let count = 0;
+    let index = 0;
+    let currentText = "";
+    let letter = "";
+
+    function type() {
+      if (count === words.length) count = 0;
+      currentText = words[count];
+      letter = currentText.slice(0, ++index);
+
+      document.querySelector(".typing-text").textContent = letter;
+      
+      if (letter.length === currentText.length) {
+        setTimeout(erase, 2200);
+      } else {
+        setTimeout(type, 70);
+      }
+    }
+
+    function erase() {
+      letter = currentText.slice(0, --index);
+      document.querySelector(".typing-text").textContent = letter;
+
+      if (letter.length === 0) {
+        count++;
+        setTimeout(type, 400);
+      } else {
+        setTimeout(erase, 35);
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", () => setTimeout(type, 500));
+
+    // 2. SCROLL REVEAL
+    function revealOnScroll() {
+      const reveals = document.querySelectorAll(".reveal");
+      for (let i = 0; i < reveals.length; i++) {
+        const windowHeight = window.innerHeight;
+        const elementTop = reveals[i].getBoundingClientRect().top;
+        if (elementTop < windowHeight - 80) {
+          reveals[i].classList.add("active");
+        }
+      }
+    }
+
+    window.addEventListener("scroll", revealOnScroll);
+    revealOnScroll();
+  </script>
+
+</body>
+</html>
